@@ -1,0 +1,2093 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Year 3 English & Verbal Reasoning Practice</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    :root {
+      --bg: #f4f6ff;
+      --bg-alt: #ffeef7;
+      --card: #ffffff;
+      --accent: #ff8a5c;
+      --accent-2: #6c5ce7;
+      --accent-soft: #ffe0cf;
+      --text: #222;
+      --muted: #555;
+      --correct: #00b894;
+      --incorrect: #e74c3c;
+    }
+
+    * {
+      box-sizing: border-box;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+        sans-serif;
+    }
+
+    body {
+      margin: 0;
+      background: radial-gradient(circle at top left, #ffe8f2 0, #f4f6ff 45%, #e7fbff 100%);
+      color: var(--text);
+    }
+
+    header {
+      background: linear-gradient(135deg, #ff9f7d, #ff6b81);
+      color: #fff;
+      padding: 1.6rem 1rem 1rem;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    header::before,
+    header::after {
+      content: "";
+      position: absolute;
+      border-radius: 50%;
+      opacity: 0.18;
+      pointer-events: none;
+    }
+
+    header::before {
+      width: 220px;
+      height: 220px;
+      background: #ffeaa7;
+      top: -80px;
+      left: -40px;
+    }
+
+    header::after {
+      width: 260px;
+      height: 260px;
+      background: #a29bfe;
+      bottom: -120px;
+      right: -60px;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 1.8rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    header p {
+      margin: 0.35rem 0 0.2rem;
+      font-size: 0.95rem;
+      opacity: 0.95;
+      position: relative;
+      z-index: 1;
+    }
+
+    header .tagline {
+      font-size: 0.85rem;
+      opacity: 0.9;
+    }
+
+    .container {
+      max-width: 1000px;
+      margin: 0 auto 2.5rem;
+      padding: 0 1rem 0;
+      position: relative;
+      z-index: 2;
+    }
+
+    .hero {
+      margin-top: -0.7rem;
+      display: grid;
+      grid-template-columns: minmax(0, 3fr) minmax(0, 2.4fr);
+      gap: 1.2rem;
+      align-items: center;
+    }
+
+    .hero-text {
+      padding: 0.9rem 0.4rem 0.4rem;
+    }
+
+    .hero-text h2 {
+      margin: 0 0 0.4rem;
+      font-size: 1.25rem;
+      color: #2d3436;
+    }
+
+    .hero-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-top: 0.3rem;
+    }
+
+    .hero-badge {
+      font-size: 0.78rem;
+      padding: 0.25rem 0.7rem;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.9);
+      color: #d35400;
+      border: 1px solid rgba(0, 0, 0, 0.04);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+    }
+
+    .hero-badge.purple {
+      color: #4b4dd8;
+    }
+
+    .hero-badge.green {
+      color: #00b894;
+    }
+
+    .hero-note {
+      margin-top: 0.4rem;
+      font-size: 0.82rem;
+      color: #4b4b4b;
+    }
+
+    .hero-illustration {
+      background: radial-gradient(circle at top, #ffffff 0, #ffeef7 55%, #ffdede 100%);
+      border-radius: 1.5rem;
+      padding: 0.8rem;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-illustration::after {
+      content: "Y3";
+      position: absolute;
+      right: 14px;
+      top: 10px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: rgba(0, 0, 0, 0.15);
+      letter-spacing: 0.08em;
+    }
+
+    .hero-illustration-inner {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.8rem;
+    }
+
+    .hero-emoji {
+      font-size: 2.4rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+      align-items: center;
+    }
+
+    .hero-emoji span {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.9);
+      box-shadow: 0 3px 6px rgba(0, 0, 0, 0.08);
+    }
+
+    .hero-emoji-label {
+      font-size: 0.75rem;
+      color: #6c5ce7;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .hero-svg-wrapper {
+      flex: 1 1 auto;
+    }
+
+    svg.hero-svg {
+      width: 100%;
+      max-width: 200px;
+      display: block;
+      margin: 0 auto;
+    }
+
+    .nav-tabs {
+      display: flex;
+      gap: 0.5rem;
+      margin: 1.3rem 0 1rem;
+      flex-wrap: wrap;
+    }
+
+    .nav-tabs button {
+      flex: 1 1 190px;
+      padding: 0.7rem 1rem;
+      border-radius: 999px;
+      border: 1px solid var(--accent-soft);
+      background: rgba(255, 255, 255, 0.95);
+      cursor: pointer;
+      font-size: 0.95rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      transition: all 0.2s ease;
+      color: var(--muted);
+      backdrop-filter: blur(8px);
+    }
+
+    .nav-tabs button span.icon {
+      font-size: 1.1rem;
+    }
+
+    .nav-tabs button.active {
+      background: linear-gradient(135deg, #ff9f7d, #ff6b81);
+      color: #fff;
+      border-color: transparent;
+      box-shadow: 0 2px 9px rgba(255, 118, 83, 0.7);
+    }
+
+    .nav-tabs button span.badge {
+      background: rgba(255, 255, 255, 0.16);
+      border-radius: 999px;
+      padding: 0.1rem 0.6rem;
+      font-size: 0.75rem;
+    }
+
+    .section {
+      display: none;
+    }
+
+    .section.active {
+      display: block;
+    }
+
+    .card {
+      background: var(--card);
+      border-radius: 1.1rem;
+      padding: 1.25rem 1.2rem 1.5rem;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.05);
+      margin-bottom: 1.1rem;
+      border: 1px solid rgba(0, 0, 0, 0.02);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card::before {
+      content: "";
+      position: absolute;
+      width: 140px;
+      height: 140px;
+      background: radial-gradient(circle, rgba(255, 183, 197, 0.35), rgba(255, 255, 255, 0));
+      top: -60px;
+      left: -40px;
+      pointer-events: none;
+    }
+
+    .card::after {
+      content: "";
+      position: absolute;
+      width: 120px;
+      height: 120px;
+      background: radial-gradient(circle, rgba(162, 155, 254, 0.3), rgba(255, 255, 255, 0));
+      bottom: -50px;
+      right: -40px;
+      pointer-events: none;
+    }
+
+    .card h2 {
+      margin-top: 0;
+      margin-bottom: 0.5rem;
+      font-size: 1.2rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    .card h2 span.small-icon {
+      font-size: 1.25rem;
+      margin-right: 0.3rem;
+    }
+
+    .card p.lead {
+      margin-top: 0;
+      font-size: 0.9rem;
+      color: var(--muted);
+      position: relative;
+      z-index: 1;
+    }
+
+    .reading-box {
+      max-height: 260px;
+      overflow-y: auto;
+      padding: 0.9rem 1rem;
+      border-radius: 0.9rem;
+      background: linear-gradient(135deg, #fdfbff, #fceff9);
+      border: 1px solid #f6d3eb;
+      font-size: 0.95rem;
+      line-height: 1.5;
+      position: relative;
+      z-index: 1;
+    }
+
+    .question-card {
+      margin-bottom: 0.9rem;
+      padding: 0.85rem 0.9rem;
+      border-radius: 0.9rem;
+      background: #fafbff;
+      border: 1px solid #dde3ff;
+      position: relative;
+      z-index: 1;
+    }
+
+    .question-card.correct {
+      border-color: rgba(0, 184, 148, 0.9);
+      background: #f0fff9;
+      box-shadow: 0 0 0 1px rgba(0, 184, 148, 0.3);
+    }
+
+    .question-card.incorrect {
+      border-color: rgba(231, 76, 60, 0.9);
+      background: #fff5f4;
+      box-shadow: 0 0 0 1px rgba(231, 76, 60, 0.25);
+    }
+
+    .question-header {
+      font-weight: 600;
+      margin-bottom: 0.25rem;
+      font-size: 0.9rem;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .q-pill {
+      font-size: 0.75rem;
+      padding: 0.05rem 0.6rem;
+      border-radius: 999px;
+      background: #ffeaa7;
+      color: #d35400;
+    }
+
+    .question-text {
+      font-size: 0.93rem;
+      margin-bottom: 0.3rem;
+    }
+
+    .options {
+      margin-top: 0.2rem;
+      display: grid;
+      gap: 0.1rem;
+    }
+
+    .options label {
+      font-size: 0.9rem;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      cursor: pointer;
+      padding: 0.15rem 0.2rem;
+      border-radius: 0.5rem;
+      transition: background 0.15s ease;
+    }
+
+    .options label:hover {
+      background: rgba(108, 92, 231, 0.08);
+    }
+
+    input[type="radio"],
+    input[type="text"],
+    input[type="number"],
+    textarea {
+      accent-color: var(--accent-2);
+    }
+
+    input[type="text"],
+    input[type="number"],
+    textarea {
+      width: 100%;
+      border-radius: 0.6rem;
+      border: 1px solid #d6d8e6;
+      padding: 0.4rem 0.55rem;
+      font-size: 0.9rem;
+      margin-top: 0.2rem;
+      background: #ffffff;
+    }
+
+    textarea {
+      min-height: 70px;
+      resize: vertical;
+    }
+
+    .feedback {
+      margin-top: 0.3rem;
+      font-size: 0.84rem;
+      color: var(--muted);
+      display: none;
+      padding-top: 0.15rem;
+      border-top: 1px dashed rgba(0, 0, 0, 0.06);
+    }
+
+    .feedback strong {
+      display: inline-block;
+      margin-right: 0.25rem;
+    }
+
+    .feedback span.correct-text {
+      color: var(--correct);
+      font-weight: 600;
+    }
+
+    .feedback span.incorrect-text {
+      color: var(--incorrect);
+      font-weight: 600;
+    }
+
+    .submit-row {
+      margin-top: 1rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      align-items: center;
+      justify-content: space-between;
+      position: relative;
+      z-index: 1;
+    }
+
+    .btn-primary {
+      border-radius: 999px;
+      border: none;
+      background: linear-gradient(135deg, #ff9f7d, #ff6b81);
+      color: #fff;
+      padding: 0.6rem 1.4rem;
+      font-size: 0.95rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      box-shadow: 0 3px 10px rgba(255, 118, 83, 0.55);
+      transition: transform 0.1s ease, box-shadow 0.1s ease,
+        background 0.15s ease;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 4px 12px rgba(255, 118, 83, 0.75);
+    }
+
+    .btn-secondary {
+      border-radius: 999px;
+      border: 1px solid var(--accent-soft);
+      background: rgba(255, 255, 255, 0.95);
+      color: var(--muted);
+      padding: 0.45rem 1rem;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+
+    .score-display {
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .score-display span {
+      font-weight: 600;
+    }
+
+    .teacher-mark {
+      font-size: 0.83rem;
+      color: #b07a00;
+      margin-top: 0.25rem;
+      background: #fff9e6;
+      padding: 0.2rem 0.4rem;
+      border-radius: 0.45rem;
+      display: inline-block;
+    }
+
+    h3.section-heading {
+      margin-top: 1.1rem;
+      font-size: 1rem;
+      color: #2c3e50;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    h3.section-heading span.icon {
+      font-size: 1.2rem;
+    }
+
+    .subtabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin: 0.4rem 0 0.8rem;
+    }
+
+    .subtabs button {
+      border-radius: 999px;
+      border: 1px solid #e1d8ff;
+      background: #ffffff;
+      padding: 0.25rem 0.7rem;
+      font-size: 0.8rem;
+      cursor: pointer;
+      color: #6c5ce7;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+    }
+
+    .subtabs button.active {
+      background: #6c5ce7;
+      color: #fff;
+      border-color: #6c5ce7;
+    }
+
+    .subtabs button span.dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: currentColor;
+    }
+
+    @media (max-width: 780px) {
+      .hero {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .hero-illustration {
+        max-width: 360px;
+        margin: 0 auto;
+      }
+    }
+
+    @media (max-width: 600px) {
+      header h1 {
+        font-size: 1.45rem;
+      }
+      .card {
+        padding: 1.05rem 0.9rem 1.2rem;
+      }
+      .submit-row {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .hero-text h2 {
+        font-size: 1.1rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Year 3 English &amp; Verbal Reasoning Practice</h1>
+    <p>Fun, colourful practice for KS2 learners – answer online and see your score instantly.</p>
+    <p class="tagline">Includes 4 Verbal Reasoning sets and 4 English assessment papers. 💡📚</p>
+  </header>
+
+  <div class="container">
+    <section class="hero">
+      <div class="hero-text">
+        <h2>Let&apos;s warm up your brain! 🧠✨</h2>
+        <div class="hero-badges">
+          <div class="hero-badge">
+            ⭐ <span>Verbal Reasoning</span>
+          </div>
+          <div class="hero-badge purple">
+            📖 <span>Reading Skills</span>
+          </div>
+          <div class="hero-badge green">
+            ✏️ <span>Grammar &amp; Writing</span>
+          </div>
+        </div>
+        <p class="hero-note">
+          Choose a tab below, then pick a <strong>Set</strong> or <strong>Paper</strong>. When you&apos;ve finished the questions, press
+          <strong>&ldquo;Mark my answers&rdquo;</strong> to see your score and helpful explanations.
+        </p>
+      </div>
+      <div class="hero-illustration" aria-hidden="true">
+        <div class="hero-illustration-inner">
+          <div class="hero-emoji">
+            <span>🧠</span>
+            <span>📚</span>
+            <div class="hero-emoji-label">Think &amp; Read</div>
+          </div>
+          <div class="hero-svg-wrapper">
+            <svg class="hero-svg" viewBox="0 0 240 160">
+              <rect x="10" y="15" rx="20" ry="20" width="220" height="130" fill="#ffffff" stroke="#ffd0e3" stroke-width="2"/>
+              <path d="M40 110 Q80 70 120 110 Q160 70 200 110 L200 130 Q160 90 120 130 Q80 90 40 130 Z"
+                    fill="#fceefc" stroke="#f3b7ff" stroke-width="2"/>
+              <line x1="60" y1="95" x2="95" y2="95" stroke="#e0b0ff" stroke-width="2" stroke-linecap="round"/>
+              <line x1="55" y1="102" x2="90" y2="102" stroke="#e0b0ff" stroke-width="2" stroke-linecap="round"/>
+              <line x1="145" y1="95" x2="180" y2="95" stroke="#e0b0ff" stroke-width="2" stroke-linecap="round"/>
+              <line x1="150" y1="102" x2="185" y2="102" stroke="#e0b0ff" stroke-width="2" stroke-linecap="round"/>
+              <circle cx="120" cy="58" r="26" fill="#ffe0c7" stroke="#f6b28b" stroke-width="2"/>
+              <polygon points="100,48 90,30 108,38" fill="#ffe0c7" stroke="#f6b28b" stroke-width="2"/>
+              <polygon points="140,48 150,30 132,38" fill="#ffe0c7" stroke="#f6b28b" stroke-width="2"/>
+              <circle cx="110" cy="56" r="4.3" fill="#2d3436"/>
+              <circle cx="130" cy="56" r="4.3" fill="#2d3436"/>
+              <circle cx="108.8" cy="54.8" r="1.4" fill="#ffffff"/>
+              <circle cx="128.8" cy="54.8" r="1.4" fill="#ffffff"/>
+              <polygon points="120,60 117,64 123,64" fill="#ff7675"/>
+              <path d="M117 64 Q118.5 67 120 67" stroke="#d35400" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+              <path d="M123 64 Q121.5 67 120 67" stroke="#d35400" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+              <line x1="104" y1="61" x2="95" y2="60" stroke="#d35400" stroke-width="1.3" stroke-linecap="round"/>
+              <line x1="104" y1="64" x2="94" y2="66" stroke="#d35400" stroke-width="1.3" stroke-linecap="round"/>
+              <line x1="136" y1="61" x2="145" y2="60" stroke="#d35400" stroke-width="1.3" stroke-linecap="round"/>
+              <line x1="136" y1="64" x2="146" y2="66" stroke="#d35400" stroke-width="1.3" stroke-linecap="round"/>
+              <circle cx="42" cy="40" r="5" fill="#ffeaa7"/>
+              <circle cx="205" cy="45" r="5" fill="#a29bfe"/>
+              <circle cx="55" cy="25" r="3" fill="#fab1a0"/>
+              <circle cx="190" cy="28" r="3" fill="#81ecec"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="nav-tabs">
+      <button class="active" data-target="verbal-section">
+        <span class="icon">🧠</span>
+        Verbal Reasoning
+        <span class="badge">4 sets</span>
+      </button>
+      <button data-target="english-section">
+        <span class="icon">📖</span>
+        English Assessment
+        <span class="badge">4 papers</span>
+      </button>
+    </div>
+
+    <!-- Verbal Reasoning Section -->
+    <section id="verbal-section" class="section active">
+      <div class="card">
+        <h2><span class="small-icon">🧩</span>Verbal Reasoning Practice</h2>
+        <p class="lead">
+          Choose a set below. Answer all the questions and then click <strong>Mark my answers</strong> to see your score and explanations.
+        </p>
+        <div class="subtabs" id="verbal-subtabs"></div>
+        <div id="verbal-questions"></div>
+        <div class="submit-row">
+          <button class="btn-primary" id="mark-verbal">
+            ✅ Mark my answers
+          </button>
+          <button class="btn-secondary" id="reset-verbal">🔄 Clear answers</button>
+          <div class="score-display" id="verbal-score"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- English Assessment Section -->
+    <section id="english-section" class="section">
+      <div class="card">
+        <h2><span class="small-icon">🐱</span>Reading Passage</h2>
+        <p class="lead">
+          Choose an assessment paper, read the story carefully, then answer the questions to check your understanding.
+        </p>
+        <div class="subtabs" id="english-subtabs"></div>
+        <div class="reading-box" id="english-reading"></div>
+      </div>
+
+      <div class="card">
+        <h2><span class="small-icon">✏️</span>English Assessment Questions</h2>
+        <p class="lead">
+          Section A: Reading Comprehension, Section B: Grammar &amp; Vocabulary, Section C: Short Writing.
+          Only the multiple-choice and short-answer questions in Sections A &amp; B are marked automatically.
+        </p>
+
+        <div id="english-questions"></div>
+
+        <div class="submit-row">
+          <button class="btn-primary" id="mark-english">
+            ✅ Mark my answers
+          </button>
+          <button class="btn-secondary" id="reset-english">🔄 Clear answers</button>
+          <div class="score-display" id="english-score"></div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    // ---------- VERBAL REASONING SETS ----------
+
+    const verbalPapers = [
+      {
+        id: "VR1",
+        name: "Set 1",
+        desc: "Mixed reasoning warm-up",
+        questions: [
+          {
+            id: "V1_1",
+            number: 1,
+            type: "mcq",
+            text: 'Which word is most similar to “brave”?',
+            options: ["scared", "bold", "tiny", "slow"],
+            correctIndex: 1,
+            explanation: '"Bold" means brave or not afraid to do something difficult or scary.'
+          },
+          {
+            id: "V1_2",
+            number: 2,
+            type: "mcq",
+            text: "Which pair of words are most alike?",
+            options: ["hot – cold", "cat – kitten", "run – sleep", "apple – chair"],
+            correctIndex: 1,
+            explanation: '"Cat" and "kitten" are related: a kitten is a baby cat.'
+          },
+          {
+            id: "V1_3",
+            number: 3,
+            type: "mcq",
+            text: "Which word does NOT belong with the others?",
+            options: ["tree", "flower", "grass", "tiger"],
+            correctIndex: 3,
+            explanation: "Tree, flower and grass are plants. A tiger is an animal, so it does not belong."
+          },
+          {
+            id: "V1_4",
+            number: 4,
+            type: "mcq",
+            text: "Which one is the odd one out?",
+            options: ["red", "blue", "green", "banana"],
+            correctIndex: 3,
+            explanation: "Red, blue and green are colours. Banana is a fruit."
+          },
+          {
+            id: "V1_5",
+            number: 5,
+            type: "mcq",
+            text: "Which does NOT fit?",
+            options: ["jump", "hop", "skip", "eat"],
+            correctIndex: 3,
+            explanation: "Jump, hop and skip are actions for moving. Eat is different."
+          },
+          {
+            id: "V1_6",
+            number: 6,
+            type: "mcq",
+            text: 'The cat hid _______ the table.',
+            options: ["under", "singing", "quickly", "jump"],
+            correctIndex: 0,
+            explanation: '"Under the table" is the only phrase that makes sense and is grammatically correct.'
+          },
+          {
+            id: "V1_7",
+            number: 7,
+            type: "mcq",
+            text: "Mia was very tired, _______ she went to bed early.",
+            options: ["because", "but", "at", "then"],
+            correctIndex: 0,
+            explanation:
+              '"Because" gives a reason. The sentence means: Mia was very tired, so she went to bed early.'
+          },
+          {
+            id: "V1_8",
+            number: 8,
+            type: "mcq",
+            text: "What letter comes next? D  F  H  J  __",
+            options: ["K", "L", "M", "N"],
+            correctIndex: 1,
+            explanation:
+              "The pattern jumps 2 letters each time: D(4), F(6), H(8), J(10), L(12)."
+          },
+          {
+            id: "V1_9",
+            number: 9,
+            type: "mcq",
+            text: "What letter comes before M?",
+            options: ["K", "L", "N", "J"],
+            correctIndex: 1,
+            explanation: "The alphabet goes ... K, L, M, so L comes just before M."
+          },
+          {
+            id: "V1_10",
+            number: 10,
+            type: "mcq",
+            text: 'What is the opposite of “early”?',
+            options: ["before", "late", "soon", "yesterday"],
+            correctIndex: 1,
+            explanation: '"Late" is the opposite of "early".'
+          },
+          {
+            id: "V1_11",
+            number: 11,
+            type: "mcq",
+            text: 'Which word means the same as “tiny”?',
+            options: ["small", "heavy", "loud", "bright"],
+            correctIndex: 0,
+            explanation: '"Tiny" and "small" have very similar meanings.'
+          },
+          {
+            id: "V1_12",
+            number: 12,
+            type: "number",
+            text:
+              "Tom has 3 more stickers than Amy. Amy has 10 stickers. How many stickers does Tom have?",
+            correctAnswer: "13",
+            explanation: "Amy has 10 stickers, and Tom has 3 more: 10 + 3 = 13."
+          },
+          {
+            id: "V1_13",
+            number: 13,
+            type: "mcq",
+            text: "Ben put his book on the top shelf. Where is the book?",
+            options: ["lowest shelf", "middle shelf", "highest shelf", "on the floor"],
+            correctIndex: 2,
+            explanation: "The 'top shelf' means the highest shelf."
+          },
+          {
+            id: "V1_14",
+            number: 14,
+            type: "text",
+            text:
+              "If all dogs can bark, and Max is a dog, what can Max do?",
+            correctKeywords: ["bark"],
+            explanation:
+              "If every dog can bark and Max is a dog, then Max can bark."
+          },
+          {
+            id: "V1_15",
+            number: 15,
+            type: "mcq",
+            text: "Pencil is to writing as fork is to _______.",
+            options: ["eating", "drawing", "reading", "walking"],
+            correctIndex: 0,
+            explanation: "You use a pencil for writing and a fork for eating."
+          }
+        ]
+      },
+      {
+        id: "VR2",
+        name: "Set 2",
+        desc: "Synonyms, opposites & patterns",
+        questions: [
+          {
+            id: "V2_1",
+            number: 1,
+            type: "mcq",
+            text: "Which word means the same as “angry”?",
+            options: ["happy", "tired", "cross", "kind"],
+            correctIndex: 2,
+            explanation: '"Cross" is another word for “angry”.'
+          },
+          {
+            id: "V2_2",
+            number: 2,
+            type: "mcq",
+            text: "Which word is the opposite of “noisy”?",
+            options: ["quiet", "loud", "busy", "excited"],
+            correctIndex: 0,
+            explanation: '"Quiet" is the opposite of “noisy”.'
+          },
+          {
+            id: "V2_3",
+            number: 3,
+            type: "mcq",
+            text: "Which pair of words are opposites?",
+            options: ["up – above", "in – inside", "fast – slow", "tiny – small"],
+            correctIndex: 2,
+            explanation: '"Fast" and "slow" are opposites.'
+          },
+          {
+            id: "V2_4",
+            number: 4,
+            type: "mcq",
+            text: "Which word does NOT belong?",
+            options: ["Monday", "Friday", "Sunday", "Winter"],
+            correctIndex: 3,
+            explanation: "Monday, Friday and Sunday are days of the week; Winter is a season."
+          },
+          {
+            id: "V2_5",
+            number: 5,
+            type: "mcq",
+            text: "Find the odd one out.",
+            options: ["pencil", "pen", "crayon", "plate"],
+            correctIndex: 3,
+            explanation: "Pencil, pen and crayon are for writing or drawing; plate is for eating."
+          },
+          {
+            id: "V2_6",
+            number: 6,
+            type: "mcq",
+            text: "What letter comes next? B  D  F  H  __",
+            options: ["I", "J", "K", "L"],
+            correctIndex: 1,
+            explanation: "The pattern jumps 2 letters each time: B(2), D(4), F(6), H(8), J(10)."
+          },
+          {
+            id: "V2_7",
+            number: 7,
+            type: "mcq",
+            text: "What letter comes next? P  R  T  V  __",
+            options: ["U", "W", "X", "Y"],
+            correctIndex: 2,
+            explanation: "The pattern jumps 2 letters: P(16), R(18), T(20), V(22), X(24)."
+          },
+          {
+            id: "V2_8",
+            number: 8,
+            type: "mcq",
+            text: "Which word means the same as “choose”?",
+            options: ["pick", "drop", "hide", "shout"],
+            correctIndex: 0,
+            explanation: '"Pick" means to choose something.'
+          },
+          {
+            id: "V2_9",
+            number: 9,
+            type: "mcq",
+            text: "Which is the opposite of “empty”?",
+            options: ["light", "full", "small", "cold"],
+            correctIndex: 1,
+            explanation: '"Full" is the opposite of “empty”.'
+          },
+          {
+            id: "V2_10",
+            number: 10,
+            type: "text",
+            text: "Write one word that means the same as “happy”.",
+            correctKeywords: ["glad", "joyful", "cheerful", "pleased"],
+            explanation: "Many words mean the same as ‘happy’, such as glad, joyful, cheerful, pleased."
+          },
+          {
+            id: "V2_11",
+            number: 11,
+            type: "mcq",
+            text: "Which group of words all describe feelings?",
+            options: [
+              "sad, excited, worried",
+              "blue, tall, tiny",
+              "cat, dog, rabbit",
+              "above, under, behind"
+            ],
+            correctIndex: 0,
+            explanation: "Sad, excited and worried are all feelings."
+          },
+          {
+            id: "V2_12",
+            number: 12,
+            type: "number",
+            text: "Sally read 12 pages on Monday and 8 pages on Tuesday. How many pages did she read in total?",
+            correctAnswer: "20",
+            explanation: "12 + 8 = 20 pages in total."
+          }
+        ]
+      },
+      {
+        id: "VR3",
+        name: "Set 3",
+        desc: "Logic & sequences",
+        questions: [
+          {
+            id: "V3_1",
+            number: 1,
+            type: "mcq",
+            text: "All apples are fruits. All fruits grow on trees. What is true?",
+            options: [
+              "All trees are apples.",
+              "All fruits are apples.",
+              "All apples grow on trees.",
+              "No apples grow on trees."
+            ],
+            correctIndex: 2,
+            explanation: "If apples are fruits and fruits grow on trees, apples must grow on trees."
+          },
+          {
+            id: "V3_2",
+            number: 2,
+            type: "mcq",
+            text: "Sara is older than Ben. Ben is older than Mia. Who is the youngest?",
+            options: ["Sara", "Ben", "Mia", "All the same age"],
+            correctIndex: 2,
+            explanation: "If Sara > Ben > Mia, then Mia is the youngest."
+          },
+          {
+            id: "V3_3",
+            number: 3,
+            type: "mcq",
+            text: "Which number comes next? 4, 8, 12, 16, __",
+            options: ["18", "20", "22", "24"],
+            correctIndex: 1,
+            explanation: "The pattern is +4: 4, 8, 12, 16, 20."
+          },
+          {
+            id: "V3_4",
+            number: 4,
+            type: "mcq",
+            text: "Which number comes next? 3, 6, 9, 12, __",
+            options: ["13", "14", "15", "16"],
+            correctIndex: 2,
+            explanation: "The pattern is +3: 3, 6, 9, 12, 15."
+          },
+          {
+            id: "V3_5",
+            number: 5,
+            type: "mcq",
+            text: "Dog is to bark as cat is to ______.",
+            options: ["tweet", "purr", "moo", "neigh"],
+            correctIndex: 1,
+            explanation: "Dogs bark and cats purr."
+          },
+          {
+            id: "V3_6",
+            number: 6,
+            type: "mcq",
+            text: "Which does NOT belong?",
+            options: ["triangle", "square", "circle", "car"],
+            correctIndex: 3,
+            explanation: "Triangle, square and circle are shapes; car is not."
+          },
+          {
+            id: "V3_7",
+            number: 7,
+            type: "text",
+            text: "If today is Monday, what day will it be in 2 days?",
+            correctKeywords: ["wednesday"],
+            explanation: "Two days after Monday is Wednesday."
+          },
+          {
+            id: "V3_8",
+            number: 8,
+            type: "mcq",
+            text: "Which is the shortest word?",
+            options: ["elephant", "fish", "hippopotamus", "giraffe"],
+            correctIndex: 1,
+            explanation: '"Fish" has the fewest letters.'
+          },
+          {
+            id: "V3_9",
+            number: 9,
+            type: "mcq",
+            text: "Which word comes first in alphabetical order?",
+            options: ["pear", "peach", "plum", "pineapple"],
+            correctIndex: 1,
+            explanation: '"Peach" comes before pear, pineapple and plum in alphabetical order.'
+          },
+          {
+            id: "V3_10",
+            number: 10,
+            type: "mcq",
+            text: "Which word comes last in alphabetical order?",
+            options: ["bat", "bag", "ball", "bake"],
+            correctIndex: 0,
+            explanation: "bag, bake, ball, bat – ‘bat’ comes last."
+          },
+          {
+            id: "V3_11",
+            number: 11,
+            type: "number",
+            text: "There are 5 ducks on a pond. 2 fly away. How many ducks are left?",
+            correctAnswer: "3",
+            explanation: "5 − 2 = 3 ducks still on the pond."
+          },
+          {
+            id: "V3_12",
+            number: 12,
+            type: "mcq",
+            text: "Book is to read as fork is to ______.",
+            options: ["sleep", "eat", "write", "drive"],
+            correctIndex: 1,
+            explanation: "You read a book and eat with a fork."
+          }
+        ]
+      },
+      {
+        id: "VR4",
+        name: "Set 4",
+        desc: "Mixed challenge",
+        questions: [
+          {
+            id: "V4_1",
+            number: 1,
+            type: "mcq",
+            text: "Which word means almost the same as “cold”?",
+            options: ["freezing", "boiling", "wet", "loud"],
+            correctIndex: 0,
+            explanation: '"Freezing" means very cold.'
+          },
+          {
+            id: "V4_2",
+            number: 2,
+            type: "mcq",
+            text: "Which word is the opposite of “inside”?",
+            options: ["under", "over", "outside", "behind"],
+            correctIndex: 2,
+            explanation: '"Outside" is the opposite of “inside”.'
+          },
+          {
+            id: "V4_3",
+            number: 3,
+            type: "mcq",
+            text: "Find the odd one out.",
+            options: ["bus", "train", "car", "banana"],
+            correctIndex: 3,
+            explanation: "Bus, train and car are vehicles; banana is a fruit."
+          },
+          {
+            id: "V4_4",
+            number: 4,
+            type: "mcq",
+            text: "Which group are all animals?",
+            options: ["lion, chair, zebra", "cat, dog, rabbit", "tree, flower, bird", "fish, cloud, cow"],
+            correctIndex: 1,
+            explanation: "Cat, dog and rabbit are all animals."
+          },
+          {
+            id: "V4_5",
+            number: 5,
+            type: "mcq",
+            text: "What letter comes next? A  C  E  G  __",
+            options: ["H", "I", "J", "K"],
+            correctIndex: 1,
+            explanation: "The pattern jumps 2 letters: A, C, E, G, I."
+          },
+          {
+            id: "V4_6",
+            number: 6,
+            type: "mcq",
+            text: "What letter comes next? M  N  O  __",
+            options: ["P", "Q", "R", "S"],
+            correctIndex: 0,
+            explanation: "The alphabet goes ... M, N, O, P."
+          },
+          {
+            id: "V4_7",
+            number: 7,
+            type: "text",
+            text: "If all birds can fly and Robin is a bird, what can Robin do?",
+            correctKeywords: ["fly"],
+            explanation: "If all birds can fly and Robin is a bird, Robin can fly."
+          },
+          {
+            id: "V4_8",
+            number: 8,
+            type: "mcq",
+            text: "Which sentence is correct?",
+            options: [
+              "The dogs is running.",
+              "The dog are running.",
+              "The dog is running.",
+              "The dog running."
+            ],
+            correctIndex: 2,
+            explanation: '"The dog is running." has the correct verb and full sentence.'
+          },
+          {
+            id: "V4_9",
+            number: 9,
+            type: "mcq",
+            text: "Which word best completes the sentence: She put the books ____ the shelf.",
+            options: ["in", "on", "at", "for"],
+            correctIndex: 1,
+            explanation: "We say “on the shelf”."
+          },
+          {
+            id: "V4_10",
+            number: 10,
+            type: "number",
+            text: "A packet has 15 sweets. You eat 4 sweets. How many are left?",
+            correctAnswer: "11",
+            explanation: "15 − 4 = 11 sweets left."
+          },
+          {
+            id: "V4_11",
+            number: 11,
+            type: "mcq",
+            text: "Summer is to hot as winter is to ______.",
+            options: ["warm", "cold", "windy", "sunny"],
+            correctIndex: 1,
+            explanation: "Summer is usually hot and winter is usually cold."
+          },
+          {
+            id: "V4_12",
+            number: 12,
+            type: "mcq",
+            text: "Which word comes first in alphabetical order?",
+            options: ["sand", "sea", "shell", "ship"],
+            correctIndex: 1,
+            explanation: '"Sea" comes before sand, shell and ship in alphabetical order.'
+          }
+        ]
+      }
+    ];
+
+    // ---------- ENGLISH PAPERS ----------
+
+    const englishPapers = [
+      {
+        id: "ENG1",
+        name: "Paper 1 – The Lost Kitten",
+        passageHtml: `
+          <p><strong>The Lost Kitten</strong></p>
+          <p>One sunny afternoon, Mia was walking home from school when she heard a tiny sound coming from behind a bush. “Meow… meow…”</p>
+          <p>Curious, Mia bent down and peeked inside. A small ginger kitten was sitting there, shivering and alone. It had bright amber eyes and a little pink nose.</p>
+          <p>Mia looked around the street, but no one else was nearby. She decided the kitten must be lost. Gently, she picked it up and wrapped it in her scarf to keep it warm.</p>
+          <p>When Mia reached home, she told her mum everything. Together, they put up a picture of the kitten on the neighbourhood notice board. Later that evening, a worried boy knocked on their door — it was his missing kitten!</p>
+          <p>The boy thanked Mia again and again. Mia felt warm inside. She knew she had done the right thing.</p>
+        `,
+        questions: [
+          // Section A
+          {
+            id: "E1_1",
+            number: 1,
+            section: "A",
+            type: "mcq",
+            text: "Where did Mia find the kitten?",
+            options: ["On the road", "Behind a bush", "In her classroom", "At the park"],
+            correctIndex: 1,
+            explanation: "She heard the sound from behind a bush and found the kitten there."
+          },
+          {
+            id: "E1_2",
+            number: 2,
+            section: "A",
+            type: "mcq",
+            text: "Why did Mia think the kitten was lost?",
+            options: [
+              "It was eating",
+              "It was sleeping",
+              "No one else was around",
+              "It was chasing a bird"
+            ],
+            correctIndex: 2,
+            explanation: "Mia looked around and saw no one nearby, so she decided it must be lost."
+          },
+          {
+            id: "E1_3",
+            number: 3,
+            section: "A",
+            type: "mcq",
+            text: "What did Mia use to keep the kitten warm?",
+            options: ["A blanket", "A box", "Her scarf", "A towel"],
+            correctIndex: 2,
+            explanation: "She wrapped the kitten in her scarf."
+          },
+          {
+            id: "E1_4",
+            number: 4,
+            section: "A",
+            type: "textarea",
+            autoMark: false,
+            text: "How did the kitten’s owner feel when he found it? Use evidence from the story.",
+            explanation: "He was worried at first, then thankful and relieved when he found his kitten."
+          },
+          {
+            id: "E1_5",
+            number: 5,
+            section: "A",
+            type: "textarea",
+            autoMark: false,
+            text: "Do you think Mia did the right thing? Explain your answer in one or two sentences.",
+            explanation: "A good answer will say why helping the kitten and finding its owner was kind and responsible."
+          },
+          // Section B
+          {
+            id: "E1_6",
+            number: 6,
+            section: "B",
+            type: "mcq",
+            text: "Mia ___ home after school.",
+            options: ["walk", "walked", "walking"],
+            correctIndex: 1,
+            explanation: '"Walked" is the correct past tense form.'
+          },
+          {
+            id: "E1_7",
+            number: 7,
+            section: "B",
+            type: "mcq",
+            text: "The kitten was very ______.",
+            options: ["loudly", "tiny", "quickly"],
+            correctIndex: 1,
+            explanation: '"Tiny" is an adjective that describes the kitten.'
+          },
+          {
+            id: "E1_8",
+            number: 8,
+            section: "B",
+            type: "mcq",
+            text: "Which sentence is punctuated correctly?",
+            options: [
+              "mia found a kitten.",
+              "Mia found a kitten",
+              "Mia found a kitten."
+            ],
+            correctIndex: 2,
+            explanation: "It needs a capital letter and a full stop."
+          },
+          {
+            id: "E1_9",
+            number: 9,
+            section: "B",
+            type: "mcq",
+            text: "The kitten went over ______.",
+            options: ["there", "their", "they’re"],
+            correctIndex: 0,
+            explanation: '"There" refers to a place.'
+          },
+          {
+            id: "E1_10",
+            number: 10,
+            section: "B",
+            type: "mcq",
+            text: "Mia looked around, ______ she could not find the kitten’s owner.",
+            options: ["because", "but", "so"],
+            correctIndex: 1,
+            explanation: '"But" shows a contrast between looking and not finding.'
+          },
+          // Section C
+          {
+            id: "E1_11",
+            number: 11,
+            section: "C",
+            type: "textarea",
+            autoMark: false,
+            text: "Write 3–4 sentences about a time you helped someone or something. Include what happened, what you did, and how you felt.",
+            explanation: "A clear answer will include who you helped, what you did and how it made you feel."
+          }
+        ]
+      },
+      {
+        id: "ENG2",
+        name: "Paper 2 – The Snowy Morning",
+        passageHtml: `
+          <p><strong>The Snowy Morning</strong></p>
+          <p>When Lily woke up one Saturday, everything outside her window looked different. The garden, the road and even the car were covered in a thick blanket of snow.</p>
+          <p>She rushed downstairs, pulled on her warm coat and boots, and ran into the garden. Her breath puffed out in tiny white clouds as she laughed.</p>
+          <p>Lily rolled the snow into three big balls. With her dad’s help, she built a tall snowman. They gave him a carrot for a nose, two pebbles for eyes and an old scarf around his neck.</p>
+          <p>Later, Lily’s little brother came outside. Together they made snow angels and threw soft snowballs at the fence. By lunchtime, their cheeks were pink and their gloves were wet, but they didn’t mind.</p>
+          <p>That night, Lily looked out of the window again. The snowman stood quietly under the stars. She smiled, hoping the snow would still be there in the morning.</p>
+        `,
+        questions: [
+          {
+            id: "E2_1",
+            number: 1,
+            section: "A",
+            type: "mcq",
+            text: "What surprised Lily when she woke up?",
+            options: [
+              "There was heavy rain.",
+              "It was still dark.",
+              "Everything was covered in snow.",
+              "Her window was broken."
+            ],
+            correctIndex: 2,
+            explanation: "She saw the garden, road and car covered in snow."
+          },
+          {
+            id: "E2_2",
+            number: 2,
+            section: "A",
+            type: "mcq",
+            text: "What did Lily build with her dad?",
+            options: ["A snow house", "A snowman", "A snow car", "A snow slide"],
+            correctIndex: 1,
+            explanation: "She rolled three big snowballs and built a snowman."
+          },
+          {
+            id: "E2_3",
+            number: 3,
+            section: "A",
+            type: "mcq",
+            text: "What did they use for the snowman’s nose?",
+            options: ["A stone", "A stick", "A carrot", "A button"],
+            correctIndex: 2,
+            explanation: "They used a carrot for his nose."
+          },
+          {
+            id: "E2_4",
+            number: 4,
+            section: "A",
+            type: "textarea",
+            autoMark: false,
+            text: "How do you think Lily felt while playing in the snow? Use words from the story to help you.",
+            explanation: "She was excited and happy, shown by her laughing and playing for a long time."
+          },
+          {
+            id: "E2_5",
+            number: 5,
+            section: "A",
+            type: "textarea",
+            autoMark: false,
+            text: "Why do you think Lily hoped the snow would still be there in the morning?",
+            explanation: "She enjoyed the snow and wanted to keep playing in it."
+          },
+          {
+            id: "E2_6",
+            number: 6,
+            section: "B",
+            type: "mcq",
+            text: "Lily ______ downstairs.",
+            options: ["run", "running", "ran"],
+            correctIndex: 2,
+            explanation: '"Ran" is the correct past tense form.'
+          },
+          {
+            id: "E2_7",
+            number: 7,
+            section: "B",
+            type: "mcq",
+            text: "Their cheeks were ______.",
+            options: ["pink", "quickly", "softly"],
+            correctIndex: 0,
+            explanation: '"Pink" is an adjective describing cheeks.'
+          },
+          {
+            id: "E2_8",
+            number: 8,
+            section: "B",
+            type: "mcq",
+            text: "Which word is a noun?",
+            options: ["laugh", "snowman", "quickly"],
+            correctIndex: 1,
+            explanation: '"Snowman" is a naming word (noun).'
+          },
+          {
+            id: "E2_9",
+            number: 9,
+            section: "B",
+            type: "mcq",
+            text: "Which sentence is written in the past tense?",
+            options: [
+              "Lily builds a snowman.",
+              "Lily is building a snowman.",
+              "Lily built a snowman."
+            ],
+            correctIndex: 2,
+            explanation: '"Built" is the past tense form of “build”.'
+          },
+          {
+            id: "E2_10",
+            number: 10,
+            section: "B",
+            type: "mcq",
+            text: "Choose the best word: They played outside ______ it was very cold.",
+            options: ["because", "but", "so"],
+            correctIndex: 1,
+            explanation: '"But" shows a contrast between playing and the cold weather.'
+          },
+          {
+            id: "E2_11",
+            number: 11,
+            section: "C",
+            type: "textarea",
+            autoMark: false,
+            text: "Write 3–4 sentences describing your perfect snowy day. What would you do and who would you play with?",
+            explanation: "A good answer will describe activities, people and feelings using clear sentences."
+          }
+        ]
+      },
+      {
+        id: "ENG3",
+        name: "Paper 3 – The School Garden",
+        passageHtml: `
+          <p><strong>The School Garden</strong></p>
+          <p>Every spring, Class 3B helped to plant flowers in the school garden. This year, their teacher, Mr Green, wanted to grow vegetables as well.</p>
+          <p>On Monday, the class went outside with small spades and watering cans. Some children dug neat rows in the soil, while others carefully planted tiny seeds.</p>
+          <p>Each group was responsible for a different vegetable. One group planted carrots, another planted peas, and Mia’s group planted tomatoes.</p>
+          <p>Over the next few weeks, the children watered the soil and pulled out any weeds they could see. Slowly, green shoots began to appear.</p>
+          <p>By the end of term, the garden was full of bright flowers and healthy vegetables. The class picked some of the vegetables and made a fresh salad to share.</p>
+        `,
+        questions: [
+          {
+            id: "E3_1",
+            number: 1,
+            section: "A",
+            type: "mcq",
+            text: "When did Class 3B work in the garden?",
+            options: ["Every summer", "Every spring", "Every winter"],
+            correctIndex: 1,
+            explanation: "They helped in the garden every spring."
+          },
+          {
+            id: "E3_2",
+            number: 2,
+            section: "A",
+            type: "mcq",
+            text: "What new idea did Mr Green have this year?",
+            options: [
+              "To grow trees.",
+              "To grow vegetables as well as flowers.",
+              "To stop gardening.",
+              "To build a pond."
+            ],
+            correctIndex: 1,
+            explanation: "He wanted to grow vegetables as well."
+          },
+          {
+            id: "E3_3",
+            number: 3,
+            section: "A",
+            type: "mcq",
+            text: "What did the class make at the end of term?",
+            options: ["Soup", "Sandwiches", "Salad", "Cake"],
+            correctIndex: 2,
+            explanation: "They picked vegetables and made a fresh salad."
+          },
+          {
+            id: "E3_4",
+            number: 4,
+            section: "A",
+            type: "textarea",
+            autoMark: false,
+            text: "Why was each group responsible for a different vegetable?",
+            explanation: "So everyone had a clear job and could look after their own plants."
+          },
+          {
+            id: "E3_5",
+            number: 5,
+            section: "A",
+            type: "textarea",
+            autoMark: false,
+            text: "How do you think the children felt when they saw the green shoots appear? Explain.",
+            explanation: "They were likely proud and excited to see their hard work starting to grow."
+          },
+          {
+            id: "E3_6",
+            number: 6,
+            section: "B",
+            type: "mcq",
+            text: "The children ______ tiny seeds.",
+            options: ["plant", "planted", "planting"],
+            correctIndex: 1,
+            explanation: '"Planted" is past tense.'
+          },
+          {
+            id: "E3_7",
+            number: 7,
+            section: "B",
+            type: "mcq",
+            text: "Which word is a verb?",
+            options: ["flower", "watered", "vegetable"],
+            correctIndex: 1,
+            explanation: '"Watered" is an action word.'
+          },
+          {
+            id: "E3_8",
+            number: 8,
+            section: "B",
+            type: "mcq",
+            text: "Which sentence is punctuated correctly?",
+            options: [
+              "mr green helped the class.",
+              "Mr green helped the class.",
+              "Mr Green helped the class."
+            ],
+            correctIndex: 2,
+            explanation: "Both ‘Mr’ and ‘Green’ need capital letters."
+          },
+          {
+            id: "E3_9",
+            number: 9,
+            section: "B",
+            type: "mcq",
+            text: "The garden was full of bright flowers and healthy vegetables. The word “healthy” means:",
+            options: ["funny", "strong and good", "tired"],
+            correctIndex: 1,
+            explanation: '"Healthy" here means strong and good for eating.'
+          },
+          {
+            id: "E3_10",
+            number: 10,
+            section: "B",
+            type: "mcq",
+            text: "Choose the best word: They pulled out weeds ______ they did not want them.",
+            options: ["because", "but", "so"],
+            correctIndex: 0,
+            explanation: '"Because" gives the reason they pulled them out.'
+          },
+          {
+            id: "E3_11",
+            number: 11,
+            section: "C",
+            type: "textarea",
+            autoMark: false,
+            text: "Write 3–4 sentences to describe a garden you would like to create at school. What would you plant and why?",
+            explanation: "A good answer will include different plants and clear reasons for choosing them."
+          }
+        ]
+      },
+      {
+        id: "ENG4",
+        name: "Paper 4 – The Missing Hat",
+        passageHtml: `
+          <p><strong>The Missing Hat</strong></p>
+          <p>Oliver had a favourite blue hat with a bright yellow star on the front. He wore it almost every day, even when it wasn’t very sunny.</p>
+          <p>One windy afternoon, Oliver and his friend Emma were playing in the park. They raced each other to the swings and slid down the slide again and again.</p>
+          <p>Suddenly, a strong gust of wind blew across the park. Oliver felt something lift off his head. His hat flew through the air and landed somewhere near the tall trees.</p>
+          <p>Oliver and Emma searched behind benches, under bushes and around the trees, but they couldn’t see the hat anywhere.</p>
+          <p>Just as they were about to give up, a friendly dog ran towards them. It was carrying something blue in its mouth. Oliver laughed with relief when he saw the yellow star on the front.</p>
+        `,
+        questions: [
+          {
+            id: "E4_1",
+            number: 1,
+            section: "A",
+            type: "mcq",
+            text: "What colour was Oliver’s hat?",
+            options: ["Red", "Blue", "Green"],
+            correctIndex: 1,
+            explanation: "It was a blue hat with a yellow star."
+          },
+          {
+            id: "E4_2",
+            number: 2,
+            section: "A",
+            type: "mcq",
+            text: "Where were Oliver and Emma playing?",
+            options: ["In the garden", "At school", "In the park"],
+            correctIndex: 2,
+            explanation: "They were playing in the park."
+          },
+          {
+            id: "E4_3",
+            number: 3,
+            section: "A",
+            type: "mcq",
+            text: "What happened to Oliver’s hat?",
+            options: [
+              "He dropped it in a puddle.",
+              "The wind blew it away.",
+              "Emma took it home."
+            ],
+            correctIndex: 1,
+            explanation: "A strong gust of wind blew his hat away."
+          },
+          {
+            id: "E4_4",
+            number: 4,
+            section: "A",
+            type: "textarea",
+            autoMark: false,
+            text: "How did Oliver try to find his hat?",
+            explanation: "He and Emma searched behind benches, under bushes and around the trees."
+          },
+          {
+            id: "E4_5",
+            number: 5,
+            section: "A",
+            type: "textarea",
+            autoMark: false,
+            text: "Why did Oliver laugh with relief at the end of the story?",
+            explanation: "He was happy and relieved that the dog had found his missing hat."
+          },
+          {
+            id: "E4_6",
+            number: 6,
+            section: "B",
+            type: "mcq",
+            text: "Oliver ______ it almost every day.",
+            options: ["wear", "wears", "wore"],
+            correctIndex: 2,
+            explanation: '"Wore" is the correct past tense form in this story.'
+          },
+          {
+            id: "E4_7",
+            number: 7,
+            section: "B",
+            type: "mcq",
+            text: "Which word is an adjective?",
+            options: ["ran", "blue", "park"],
+            correctIndex: 1,
+            explanation: '"Blue" describes the hat, so it is an adjective.'
+          },
+          {
+            id: "E4_8",
+            number: 8,
+            section: "B",
+            type: "mcq",
+            text: "Which sentence is punctuated correctly?",
+            options: [
+              "where is my hat? asked Oliver.",
+              "“Where is my hat?” asked Oliver.",
+              "“where is my hat?” asked Oliver."
+            ],
+            correctIndex: 1,
+            explanation: "The question and Oliver both need capital letters and the speech marks are correct."
+          },
+          {
+            id: "E4_9",
+            number: 9,
+            section: "B",
+            type: "mcq",
+            text: "Choose the best word: They were about to give up, ______ the dog ran towards them.",
+            options: ["because", "but", "when"],
+            correctIndex: 2,
+            explanation: '"When" shows that the dog appeared at that moment.'
+          },
+          {
+            id: "E4_10",
+            number: 10,
+            section: "B",
+            type: "mcq",
+            text: "The word “relief” in the story means:",
+            options: [
+              "feeling hungry",
+              "feeling safe and calm again",
+              "feeling sleepy"
+            ],
+            correctIndex: 1,
+            explanation: "Relief is the feeling of being safe and calm after worrying."
+          },
+          {
+            id: "E4_11",
+            number: 11,
+            section: "C",
+            type: "textarea",
+            autoMark: false,
+            text: "Write 3–4 sentences about a time you lost something important. What happened? Did you find it again?",
+            explanation: "A good answer will tell what was lost, how you felt and what happened in the end."
+          }
+        ]
+      }
+    ];
+
+    // ---------- RENDER FUNCTIONS ----------
+
+    function renderQuestions(questions, containerId, isEnglish) {
+      const container = document.getElementById(containerId);
+      container.innerHTML = "";
+
+      let currentSection = null;
+
+      questions.forEach((q) => {
+        if (isEnglish && q.section && q.section !== currentSection) {
+          currentSection = q.section;
+          const secTitle = document.createElement("h3");
+          secTitle.className = "section-heading";
+          const iconSpan = document.createElement("span");
+          iconSpan.className = "icon";
+          if (currentSection === "A") {
+            iconSpan.textContent = "🔍";
+            secTitle.appendChild(iconSpan);
+            secTitle.appendChild(document.createTextNode("Section A – Reading Comprehension"));
+          } else if (currentSection === "B") {
+            iconSpan.textContent = "🔤";
+            secTitle.appendChild(iconSpan);
+            secTitle.appendChild(document.createTextNode("Section B – Grammar & Vocabulary"));
+          } else if (currentSection === "C") {
+            iconSpan.textContent = "📝";
+            secTitle.appendChild(iconSpan);
+            secTitle.appendChild(document.createTextNode("Section C – Short Writing Task"));
+          }
+          container.appendChild(secTitle);
+        }
+
+        const card = document.createElement("div");
+        card.className = "question-card";
+        card.dataset.qid = q.id;
+
+        const header = document.createElement("div");
+        header.className = "question-header";
+        const pill = document.createElement("span");
+        pill.className = "q-pill";
+        pill.textContent = "Q" + q.number;
+        header.appendChild(pill);
+        const labelText = document.createElement("span");
+        labelText.textContent = "Question " + q.number;
+        header.appendChild(labelText);
+        card.appendChild(header);
+
+        const text = document.createElement("div");
+        text.className = "question-text";
+        text.textContent = q.text;
+        card.appendChild(text);
+
+        if (q.type === "mcq") {
+          const opts = document.createElement("div");
+          opts.className = "options";
+          q.options.forEach((opt, idx) => {
+            const label = document.createElement("label");
+            const input = document.createElement("input");
+            input.type = "radio";
+            input.name = q.id;
+            input.value = idx.toString();
+            label.appendChild(input);
+            const span = document.createElement("span");
+            span.textContent = opt;
+            label.appendChild(span);
+            opts.appendChild(label);
+          });
+          card.appendChild(opts);
+        } else if (q.type === "number") {
+          const input = document.createElement("input");
+          input.type = "number";
+          input.name = q.id;
+          input.placeholder = "Type your answer";
+          card.appendChild(input);
+        } else if (q.type === "text" || q.type === "textarea") {
+          if (q.type === "text") {
+            const input = document.createElement("input");
+            input.type = "text";
+            input.name = q.id;
+            input.placeholder = "Type your answer";
+            card.appendChild(input);
+          } else {
+            const textarea = document.createElement("textarea");
+            textarea.name = q.id;
+            textarea.placeholder = "Write your answer here...";
+            card.appendChild(textarea);
+          }
+
+          if (q.autoMark === false) {
+            const note = document.createElement("div");
+            note.className = "teacher-mark";
+            note.textContent =
+              "This question is not marked automatically. A teacher should read and score this answer.";
+            card.appendChild(note);
+          }
+        }
+
+        const feedback = document.createElement("div");
+        feedback.className = "feedback";
+        card.appendChild(feedback);
+
+        container.appendChild(card);
+      });
+    }
+
+    function normaliseText(str) {
+      return str.trim().toLowerCase();
+    }
+
+    function markQuiz(questions, containerId, scoreId) {
+      const container = document.getElementById(containerId);
+      let score = 0;
+      let totalAutoMark = 0;
+
+      questions.forEach((q) => {
+        const card = container.querySelector('.question-card[data-qid="' + q.id + '"]');
+        if (!card) return;
+        card.classList.remove("correct", "incorrect");
+        const feedback = card.querySelector(".feedback");
+        feedback.style.display = "block";
+
+        let userAnswer = null;
+        let isCorrect = false;
+        let isAutoMark = q.autoMark !== false;
+
+        if (q.type === "mcq") {
+          const chosen = card.querySelector('input[name="' + q.id + '"]:checked');
+          if (chosen) {
+            userAnswer = parseInt(chosen.value, 10);
+          }
+          if (isAutoMark) {
+            totalAutoMark++;
+            if (userAnswer === q.correctIndex) {
+              isCorrect = true;
+              score++;
+            }
+          }
+        } else if (q.type === "number") {
+          const input = card.querySelector('input[name="' + q.id + '"]');
+          if (input && input.value !== "") {
+            userAnswer = input.value;
+          }
+          if (isAutoMark) {
+            totalAutoMark++;
+            if (userAnswer !== null && normaliseText(userAnswer) === normaliseText(q.correctAnswer)) {
+              isCorrect = true;
+              score++;
+            }
+          }
+        } else if (q.type === "text") {
+          const input = card.querySelector('input[name="' + q.id + '"]');
+          if (input && input.value.trim() !== "") {
+            userAnswer = input.value;
+          }
+          if (isAutoMark) {
+            totalAutoMark++;
+            if (
+              userAnswer &&
+              q.correctKeywords &&
+              q.correctKeywords.some((kw) =>
+                normaliseText(userAnswer).includes(normaliseText(kw))
+              )
+            ) {
+              isCorrect = true;
+              score++;
+            }
+          }
+        } else if (q.type === "textarea") {
+          const textarea = card.querySelector('textarea[name="' + q.id + '"]');
+          if (textarea) {
+            userAnswer = textarea.value;
+          }
+          if (isAutoMark) {
+            totalAutoMark++;
+          }
+        }
+
+        let fbHtml = "";
+        if (isAutoMark) {
+          if (isCorrect) {
+            card.classList.add("correct");
+            fbHtml += '<strong class="correct-text">✔ Correct.</strong> ';
+          } else {
+            card.classList.add("incorrect");
+            fbHtml += '<strong class="incorrect-text">✘ Not quite.</strong> ';
+          }
+
+          if (q.type === "mcq") {
+            fbHtml += 'Correct answer: <em>' + q.options[q.correctIndex] + "</em>.";
+          } else if (q.type === "number") {
+            fbHtml += 'Correct answer: <em>' + q.correctAnswer + "</em>.";
+          } else if (q.type === "text") {
+            fbHtml +=
+              "Key idea: the answer should include <em>" +
+              q.correctKeywords.join(", ") +
+              "</em>.";
+          }
+        } else {
+          fbHtml +=
+            "<strong>Teacher-marked question.</strong> Use the explanation below to help you check your answer.";
+        }
+
+        if (q.explanation) {
+          fbHtml += " <br />Explanation: " + q.explanation;
+        }
+
+        feedback.innerHTML = fbHtml;
+      });
+
+      const scoreDisplay = document.getElementById(scoreId);
+      if (totalAutoMark === 0) {
+        scoreDisplay.textContent =
+          "No questions were auto-marked in this section.";
+      } else {
+        scoreDisplay.innerHTML =
+          "<span>Score: " +
+          score +
+          " / " +
+          totalAutoMark +
+          "</span> (auto-marked questions).";
+      }
+    }
+
+    function resetQuiz(questions, containerId, scoreId) {
+      const container = document.getElementById(containerId);
+      questions.forEach((q) => {
+        const card = container.querySelector('.question-card[data-qid="' + q.id + '"]');
+        if (!card) return;
+        card.classList.remove("correct", "incorrect");
+        const fb = card.querySelector(".feedback");
+        if (fb) {
+          fb.style.display = "none";
+          fb.innerHTML = "";
+        }
+
+        if (q.type === "mcq") {
+          const radios = card.querySelectorAll('input[name="' + q.id + '"]');
+          radios.forEach((r) => (r.checked = false));
+        } else if (q.type === "number" || q.type === "text") {
+          const input = card.querySelector('input[name="' + q.id + '"]');
+          if (input) input.value = "";
+        } else if (q.type === "textarea") {
+          const textarea = card.querySelector('textarea[name="' + q.id + '"]');
+          if (textarea) textarea.value = "";
+        }
+      });
+
+      const scoreDisplay = document.getElementById(scoreId);
+      scoreDisplay.textContent = "";
+    }
+
+    // ---------- SUBTABS & STATE ----------
+
+    let currentVerbalIndex = 0;
+    let currentEnglishIndex = 0;
+
+    function renderVerbalSubtabs() {
+      const container = document.getElementById("verbal-subtabs");
+      container.innerHTML = "";
+      verbalPapers.forEach((paper, idx) => {
+        const btn = document.createElement("button");
+        btn.dataset.index = idx.toString();
+        btn.innerHTML = '<span class="dot"></span>' + paper.name;
+        if (idx === currentVerbalIndex) btn.classList.add("active");
+        btn.addEventListener("click", () => {
+          currentVerbalIndex = idx;
+          document
+            .querySelectorAll("#verbal-subtabs button")
+            .forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          renderQuestions(verbalPapers[currentVerbalIndex].questions, "verbal-questions", false);
+          document.getElementById("verbal-score").textContent = "";
+        });
+        container.appendChild(btn);
+      });
+    }
+
+    function renderEnglishSubtabs() {
+      const container = document.getElementById("english-subtabs");
+      container.innerHTML = "";
+      englishPapers.forEach((paper, idx) => {
+        const btn = document.createElement("button");
+        btn.dataset.index = idx.toString();
+        btn.innerHTML = '<span class="dot"></span>' + paper.name;
+        if (idx === currentEnglishIndex) btn.classList.add("active");
+        btn.addEventListener("click", () => {
+          currentEnglishIndex = idx;
+          document
+            .querySelectorAll("#english-subtabs button")
+            .forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          renderEnglishPaper();
+        });
+        container.appendChild(btn);
+      });
+    }
+
+    function renderEnglishPaper() {
+      const paper = englishPapers[currentEnglishIndex];
+      const readingBox = document.getElementById("english-reading");
+      readingBox.innerHTML = paper.passageHtml;
+      renderQuestions(paper.questions, "english-questions", true);
+      document.getElementById("english-score").textContent = "";
+    }
+
+    // ---------- TAB SWITCHING ----------
+
+    document.querySelectorAll(".nav-tabs button").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".nav-tabs button").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+
+        const target = btn.dataset.target;
+        document.querySelectorAll(".section").forEach((sec) => {
+          sec.classList.toggle("active", sec.id === target);
+        });
+      });
+    });
+
+    // ---------- INIT ----------
+
+    renderVerbalSubtabs();
+    renderQuestions(verbalPapers[currentVerbalIndex].questions, "verbal-questions", false);
+
+    renderEnglishSubtabs();
+    renderEnglishPaper();
+
+    document
+      .getElementById("mark-verbal")
+      .addEventListener("click", () =>
+        markQuiz(verbalPapers[currentVerbalIndex].questions, "verbal-questions", "verbal-score")
+      );
+
+    document
+      .getElementById("reset-verbal")
+      .addEventListener("click", () =>
+        resetQuiz(verbalPapers[currentVerbalIndex].questions, "verbal-questions", "verbal-score")
+      );
+
+    document
+      .getElementById("mark-english")
+      .addEventListener("click", () =>
+        markQuiz(englishPapers[currentEnglishIndex].questions, "english-questions", "english-score")
+      );
+
+    document
+      .getElementById("reset-english")
+      .addEventListener("click", () =>
+        resetQuiz(englishPapers[currentEnglishIndex].questions, "english-questions", "english-score")
+      );
+  </script>
+</body>
+</html>
+
